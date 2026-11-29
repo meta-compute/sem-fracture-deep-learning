@@ -1,0 +1,6 @@
+filename,group,actual,original_prediction,r1b_prediction,original_mixed_probability,r1b_mixed_probability,delta_brittle,delta_ductile,delta_mixed,original_correct,r1b_correct,changed
+304_H2_05_27.png,304_H2_05,Ductile,Ductile,Mixed,0.20193173,0.9038894,-0.6128388,-1.690701,1.9247711,True,False,True
+304_H2_05_30.png,304_H2_05,Ductile,Ductile,Mixed,0.16195181,0.89925796,-0.5149352,-1.8251426,2.0076458,True,False,True
+mX65_AR_02_9.png,mX65_AR_02,Ductile,Ductile,Mixed,0.01871963,0.56783205,-0.45101064,-2.0522952,2.1800053,True,False,True
+100Cr6_AR_33_28.png,100Cr6_AR_33,Mixed,Mixed,Brittle,0.8032006,0.47073752,1.0582972,-0.4479478,-0.46634945,True,False,True
+100Cr6_AR_62_5.png,100Cr6_AR_62,Mixed,Mixed,Brittle,0.52289426,0.43686074,0.46822643,-0.5061358,0.09488788,True,False,True
