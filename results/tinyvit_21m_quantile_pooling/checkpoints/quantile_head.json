@@ -1,0 +1,49 @@
+{
+  "backbone_checkpoint": "results/tinyvit_21m_finetune/checkpoints/tinyvit_21m_finetuned_best.pth",
+  "class_order": [
+    "Brittle",
+    "Ductile",
+    "Mixed"
+  ],
+  "crop_order_statistics": [
+    2,
+    5,
+    8
+  ],
+  "feature_names": [
+    "second_lowest_brittle_minus_ductile",
+    "second_lowest_mixed_minus_best_pure",
+    "median_brittle_minus_ductile",
+    "median_mixed_minus_best_pure",
+    "second_highest_brittle_minus_ductile",
+    "second_highest_mixed_minus_best_pure"
+  ],
+  "scaler_mean": [
+    -6.289561203498919,
+    -8.889672516588755,
+    -3.5784749670854947,
+    -7.0547542123930445,
+    -0.764606076595606,
+    -5.036404067489349
+  ],
+  "scaler_scale": [
+    13.352429521349672,
+    2.843090826551226,
+    13.519062486734194,
+    3.3450795754900646,
+    13.475000373276755,
+    3.8106311596089433
+  ],
+  "weights": [
+    -1.8805638116895071,
+    0.08200546659476436,
+    -0.047995640670249785,
+    0.15829472885961848,
+    0.47066558073416065,
+    0.42825361594785144
+  ],
+  "intercept": -1.3717519089021233,
+  "training_images": 1402,
+  "optimizer": "BFGS",
+  "l2_penalty": "0.5 * squared norm including intercept"
+}

@@ -1,0 +1,2 @@
+filename,group,actual,control,exemplar,mixed_logit_correction,retrieval_margin,support_brittle,support_ductile,support_mixed,outcome,control_p_brittle,control_p_ductile,control_p_mixed,exemplar_p_brittle,exemplar_p_ductile,exemplar_p_mixed
+304_H2_05_27.png,304_H2_05,Ductile,Ductile,Mixed,1.2303978693733493,-0.12476385,0.37906635,0.7736444,0.64888054,new error,1.7581700587906925e-07,0.535223356559379,0.4647764676236152,8.269992550999728e-08,0.25175569051105556,0.7482442267890189
