@@ -41,19 +41,26 @@ def classification_metrics(y_true, y_pred, num_classes=3):
     }
 
 
-def _predicted_classes(outputs, model_key, prediction_threshold=0.5):
-    if model_key == "dinov2_vitb14" and outputs.shape[1] == 2:
+_EVIDENCE_MODELS = ("dinov2_vitb14", "tinyvit_21m_evidence_gap")
+
+
+def _predicted_classes(outputs, model_key, prediction_threshold=0.5, mixed_gap_high=0.3):
+    if model_key in _EVIDENCE_MODELS and outputs.shape[1] == 2:
         from sem_fracture.dinov2_ordinal import class_index_from_ordinal_logits
 
         return class_index_from_ordinal_logits(
-            outputs, threshold=prediction_threshold
+            outputs,
+            threshold=prediction_threshold,
+            mixed_gap_high=mixed_gap_high,
         )
     if outputs.shape[1] == 2:
         return class_probabilities(outputs).argmax(dim=1)
     return outputs.argmax(dim=1)
 
 
-def _evaluate(model, loader, criterion, device, model_key, prediction_threshold=0.5):
+def _evaluate(
+    model, loader, criterion, device, model_key, prediction_threshold=0.5, mixed_gap_high=0.3
+):
     model.eval()
     loss_total = 0.0
     sample_count = 0
@@ -72,7 +79,10 @@ def _evaluate(model, loader, criterion, device, model_key, prediction_threshold=
             y_true.extend(labels.cpu().tolist())
             y_pred.extend(
                 _predicted_classes(
-                    outputs, model_key, prediction_threshold=prediction_threshold
+                    outputs,
+                    model_key,
+                    prediction_threshold=prediction_threshold,
+                    mixed_gap_high=mixed_gap_high,
                 )
                 .cpu()
                 .tolist()
@@ -98,6 +108,7 @@ def train_model(
     grad_clip_norm=None,
     scheduler=None,
     prediction_threshold=0.5,
+    mixed_gap_high=0.3,
 ):
     if model_key not in MODEL_NAMES:
         raise ValueError(f"Unknown model key: {model_key}")
@@ -107,6 +118,8 @@ def train_model(
         raise ValueError(
             f"prediction_threshold must be in (0, 1), got {prediction_threshold}"
         )
+    if not 0.0 < mixed_gap_high < 1.0:
+        raise ValueError(f"mixed_gap_high must be in (0, 1), got {mixed_gap_high}")
 
     device = torch.device(device)
     checkpoint_path = Path(checkpoint_path)
@@ -159,6 +172,7 @@ def train_model(
             device,
             model_key,
             prediction_threshold=prediction_threshold,
+            mixed_gap_high=mixed_gap_high,
         )
         if scheduler is not None:
             scheduler.step()

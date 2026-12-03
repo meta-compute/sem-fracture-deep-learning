@@ -26,6 +26,7 @@ from sem_fracture.losses import (
     WeightedBinaryEvidenceLoss,
 )
 from sem_fracture.models import (
+    DUAL_ATTENTION_KEYS,
     MODEL_NAMES,
     configure_trainable_parameters,
     create_model,
@@ -141,6 +142,7 @@ def run_experiment(
     loss_type="cross_entropy",
     cb_beta=0.999,
     prediction_threshold=0.5,
+    mixed_gap_high=0.3,
 ):
     if loss_type not in ("cross_entropy", "binary_cross_entropy", "class_balanced"):
         raise ValueError(
@@ -166,7 +168,7 @@ def run_experiment(
         initial_checkpoint = _resolve_path(data_dir, initial_checkpoint)
         target_module = (
             model.backbone
-            if model_key == "tinyvit_21m_dual_attention"
+            if model_key in DUAL_ATTENTION_KEYS
             else model
         )
         load_checkpoint(target_module, initial_checkpoint, device)
@@ -195,7 +197,7 @@ def run_experiment(
     val_records = [row for row in records if row["split"] == "validation"]
     test_records = [row for row in records if row["split"] == "test"]
 
-    if model_key == "tinyvit_21m_dual_attention":
+    if model_key in DUAL_ATTENTION_KEYS:
         train_features = _extract_bag_features(
             model, training_records, data_dir, BAG_TRAIN_VARIANTS, device
         )
@@ -247,7 +249,7 @@ def run_experiment(
         )
 
         criterion = OrdinalBCEWithLogitsLoss(CLASS_INDEX_ORDINAL_TARGETS).to(device)
-    elif model_key == "tinyvit_21m_dual_attention":
+    elif model_key in DUAL_ATTENTION_KEYS:
         criterion = WeightedBinaryEvidenceLoss(class_weights).to(device)
     elif loss_type == "cross_entropy":
         criterion = nn.CrossEntropyLoss(weight=class_weights.to(device))
@@ -285,6 +287,7 @@ def run_experiment(
         grad_clip_norm=grad_clip_norm,
         scheduler=scheduler,
         prediction_threshold=prediction_threshold,
+        mixed_gap_high=mixed_gap_high,
     )
     _save_training_artifacts(
         checkpoint_path=checkpoint_path,
@@ -312,6 +315,7 @@ def run_prediction(
     device="cpu",
     batch_size=16,
     prediction_threshold=0.5,
+    mixed_gap_high=0.3,
 ):
     if model_key not in MODEL_NAMES:
         raise ValueError(f"Unknown model key: {model_key}")
@@ -324,7 +328,7 @@ def run_prediction(
     if not records:
         raise ValueError(f"No records found for split: {split}")
 
-    if model_key == "tinyvit_21m_dual_attention":
+    if model_key in DUAL_ATTENTION_KEYS:
         dataset = SEMBagDataset(records, data_dir, variants=("none",))
     elif model_key == "dinov2_vitb14":
         from sem_fracture.dinov2_ordinal import build_dinov2_transforms
@@ -370,6 +374,7 @@ def run_prediction(
         device,
         model_key=model_key,
         prediction_threshold=prediction_threshold,
+        mixed_gap_high=mixed_gap_high,
     )
     metrics = evaluate_predictions(y_true, y_pred)
     predictions = [

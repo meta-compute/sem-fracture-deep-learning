@@ -63,6 +63,7 @@ class ModelConfigurationTests(unittest.TestCase):
                 "tinyvit_11m": "tiny_vit_11m_224.in1k",
                 "tinyvit_21m": "tiny_vit_21m_224.in1k",
                 "tinyvit_21m_dual_attention": "tiny_vit_21m_224.in1k",
+                "tinyvit_21m_evidence_gap": "tiny_vit_21m_224.in1k",
                 "dinov2_vitb14": "dinov2_vitb14",
             },
         )
@@ -133,6 +134,28 @@ class ModelConfigurationTests(unittest.TestCase):
         self.assertEqual(probs.shape, (2, 3))
         self.assertTrue(torch.allclose(probs.sum(dim=1), torch.ones(2), atol=1e-5))
         self.assertTrue(torch.isfinite(loss))
+
+    def test_tinyvit_evidence_gap_marks_close_scores_as_mixed(self):
+        from sem_fracture.training import _predicted_classes
+
+        separated = torch.logit(torch.tensor([[0.005, 0.995]]))
+        close = torch.logit(torch.tensor([[0.40, 0.55]]))
+        self.assertEqual(
+            int(
+                _predicted_classes(
+                    separated, "tinyvit_21m_evidence_gap", mixed_gap_high=0.3
+                ).item()
+            ),
+            1,
+        )
+        self.assertEqual(
+            int(
+                _predicted_classes(
+                    close, "tinyvit_21m_evidence_gap", mixed_gap_high=0.3
+                ).item()
+            ),
+            2,
+        )
 
     def test_dinov2_head_only_freezes_backbone_and_finetune_opens_last_two_blocks(self):
         from sem_fracture.dinov2_ordinal import DinoV2OrdinalClassifier

@@ -68,43 +68,48 @@ def encode_ordinal_targets(class_indices: torch.Tensor) -> torch.Tensor:
     return table[class_indices]
 
 
-def decode_ordinal_logits(logits: torch.Tensor, threshold: float = 0.5) -> torch.Tensor:
-    """Decode evidence logits to ImageFolder indices: brittle, mixed, ductile.
-
-    Bit 0 = Brittle evidence, bit 1 = Ductile evidence. Both above ``threshold``
-    means Mixed. If neither bit clears the threshold, fall back to soft joint
-    probabilities (same rule as dual-attention).
-    """
-    class_index = class_index_from_ordinal_logits(logits, threshold=threshold)
+def decode_ordinal_logits(
+    logits: torch.Tensor,
+    threshold: float = 0.5,
+    mixed_gap_high: float = 0.3,
+) -> torch.Tensor:
+    """Decode evidence logits to ImageFolder indices: brittle, mixed, ductile."""
+    class_index = class_index_from_ordinal_logits(
+        logits, threshold=threshold, mixed_gap_high=mixed_gap_high
+    )
     # CLASSES: Brittle 0, Ductile 1, Mixed 2 -> folder: brittle 0, mixed 1, ductile 2
     folder_from_class = class_index.new_tensor((0, 2, 1))
     return folder_from_class[class_index]
 
 
 def class_index_from_ordinal_logits(
-    logits: torch.Tensor, threshold: float = 0.5
+    logits: torch.Tensor,
+    threshold: float = 0.5,
+    mixed_gap_high: float = 0.3,
 ) -> torch.Tensor:
-    """Decode [Brittle, Ductile] evidence logits to CLASSES indices.
+    """Decode [Brittle, Ductile] evidence probabilities to CLASSES indices.
 
-    - Brittle evidence only -> Brittle (0)
-    - Ductile evidence only -> Ductile (1)
-    - Both above ``threshold`` -> Mixed (2)
-    - Neither -> soft joint argmax (dual-attention style fallback)
+    ``gap = |p(Brittle) - p(Ductile)|``.
+    A small gap (``gap < mixed_gap_high``) is Mixed: the two evidences are not
+    separated. A large gap takes the higher probability (Brittle or Ductile).
+    ``[0.005, 0.995]`` has gap ``0.99``, so it stays Ductile when
+    ``mixed_gap_high`` is ``0.3``. ``threshold`` is kept for call compatibility.
     """
     if logits.ndim != 2 or logits.shape[1] != 2:
         raise ValueError(f"Expected logits of shape (N, 2), got {tuple(logits.shape)}")
     if not 0.0 < threshold < 1.0:
         raise ValueError(f"threshold must be in (0, 1), got {threshold}")
-
-    from sem_fracture.models import class_probabilities
+    if not 0.0 < mixed_gap_high < 1.0:
+        raise ValueError(f"mixed_gap_high must be in (0, 1), got {mixed_gap_high}")
 
     evidence = torch.sigmoid(logits)
-    brittle = evidence[:, 0] > threshold
-    ductile = evidence[:, 1] > threshold
-    predicted = class_probabilities(logits).argmax(dim=1)
-    predicted = torch.where(brittle & ~ductile, torch.zeros_like(predicted), predicted)
-    predicted = torch.where(~brittle & ductile, torch.ones_like(predicted), predicted)
-    predicted = torch.where(brittle & ductile, torch.full_like(predicted, 2), predicted)
+    gap = (evidence[:, 0] - evidence[:, 1]).abs()
+    mixed = gap < mixed_gap_high
+    brittle = (~mixed) & (evidence[:, 0] > evidence[:, 1])
+    ductile = (~mixed) & (evidence[:, 1] > evidence[:, 0])
+    predicted = torch.full((logits.shape[0],), 2, dtype=torch.long, device=logits.device)
+    predicted = torch.where(brittle, torch.zeros_like(predicted), predicted)
+    predicted = torch.where(ductile, torch.ones_like(predicted), predicted)
     return predicted
 
 

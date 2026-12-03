@@ -8,8 +8,15 @@ MODEL_NAMES = {
     "tinyvit_11m": "tiny_vit_11m_224.in1k",
     "tinyvit_21m": "tiny_vit_21m_224.in1k",
     "tinyvit_21m_dual_attention": "tiny_vit_21m_224.in1k",
+    "tinyvit_21m_evidence_gap": "tiny_vit_21m_224.in1k",
     "dinov2_vitb14": "dinov2_vitb14",
 }
+
+DUAL_ATTENTION_KEYS = (
+    "tinyvit_21m_dual_attention",
+    "tinyvit_21m_evidence_gap",
+)
+EVIDENCE_GAP_KEY = "tinyvit_21m_evidence_gap"
 
 
 class DualAttentionMIL(nn.Module):
@@ -61,9 +68,12 @@ def class_probabilities(binary_logits):
 class TinyViTDualAttentionModel(nn.Module):
     """Frozen TinyViT-21M backbone paired with a trainable DualAttentionMIL head."""
 
-    def __init__(self, backbone, feature_dim=576, attention_hidden=128):
+    def __init__(
+        self, backbone, feature_dim=576, attention_hidden=128, return_evidence_logits=False
+    ):
         super().__init__()
         self.backbone = backbone
+        self.return_evidence_logits = return_evidence_logits
         self.mil_head = DualAttentionMIL(
             feature_dim=feature_dim,
             attention_hidden=attention_hidden,
@@ -84,6 +94,8 @@ class TinyViTDualAttentionModel(nn.Module):
             flat = x.view(batch_size * n_patches, channels, height, width)
             embeddings = self.extract_embeddings(flat).view(batch_size, n_patches, -1)
             logits, _ = self.mil_head(embeddings)
+            if self.return_evidence_logits:
+                return logits
             return class_probabilities(logits)
         raise ValueError(f"Expected 3D embeddings or 5D image bags, got shape {tuple(x.shape)}")
 
@@ -112,11 +124,12 @@ def create_model(model_key, pretrained=True, num_classes=3):
         pretrained=pretrained,
         num_classes=num_classes,
     )
-    if model_key == "tinyvit_21m_dual_attention":
+    if model_key in DUAL_ATTENTION_KEYS:
         return TinyViTDualAttentionModel(
             backbone=backbone,
             feature_dim=backbone.head.fc.in_features,
             attention_hidden=128,
+            return_evidence_logits=model_key == EVIDENCE_GAP_KEY,
         )
     return backbone
 
@@ -126,7 +139,7 @@ def _classifier(model, model_key):
         return model.fc
     if model_key in ("tinyvit_11m", "tinyvit_21m"):
         return model.head.fc
-    if model_key == "tinyvit_21m_dual_attention":
+    if model_key in DUAL_ATTENTION_KEYS:
         return model.mil_head
     return model.head
 
@@ -157,7 +170,7 @@ def configure_trainable_parameters(
         parameter.requires_grad = True
 
     groups = []
-    if mode == "finetune" and model_key != "tinyvit_21m_dual_attention":
+    if mode == "finetune" and model_key not in DUAL_ATTENTION_KEYS:
         if backbone_lr is None:
             raise ValueError("backbone_lr is required for fine-tuning")
         feature_modules = _fine_tune_modules(model, model_key)
@@ -187,7 +200,7 @@ def set_training_mode(model, model_key):
     if model_key in ("tinyvit_11m", "tinyvit_21m"):
         for block in model.stages[-1].blocks:
             block.attn.train()
-    elif model_key == "tinyvit_21m_dual_attention":
+    elif model_key in DUAL_ATTENTION_KEYS:
         model.mil_head.train()
     elif model_key == "dinov2_vitb14":
         model.head.train()

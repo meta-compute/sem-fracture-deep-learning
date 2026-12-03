@@ -91,6 +91,14 @@ class OrdinalTargetTests(unittest.TestCase):
             int(class_index_from_ordinal_logits(both_high, threshold=0.6).item()),
             2,
         )
+        # |0.005 - 0.995| = 0.99 is outside the mixed band, so this stays Ductile.
+        separated = torch.logit(torch.tensor([[0.005, 0.995]]))
+        self.assertEqual(int(class_index_from_ordinal_logits(separated).item()), 1)
+        close = torch.logit(torch.tensor([[0.40, 0.55]]))
+        self.assertEqual(
+            int(class_index_from_ordinal_logits(close, mixed_gap_high=0.3).item()),
+            2,
+        )
 
     def test_pipeline_evidence_targets_match_class_order(self):
         loss = OrdinalBCEWithLogitsLoss(CLASS_INDEX_ORDINAL_TARGETS)(
