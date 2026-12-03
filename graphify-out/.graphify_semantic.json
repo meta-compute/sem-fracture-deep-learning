@@ -1,0 +1,82 @@
+{
+  "nodes": [
+    {
+      "id": "sem_fracture_dataset",
+      "label": "SEM Fracture Dataset",
+      "node_type": "Dataset",
+      "summary": "Scanning Electron Microscopy fracture surface image dataset categorized into Ductile, Brittle, and Mixed failure modes.",
+      "source_file": "README.md",
+      "source_location": "Dataset",
+      "_origin": "semantic"
+    },
+    {
+      "id": "ductile_fracture_class",
+      "label": "Ductile Fracture Mode",
+      "node_type": "DataClass",
+      "summary": "Ductile fracture category containing dimpled rupture features under SEM.",
+      "source_file": "README.md",
+      "source_location": "Ductile",
+      "_origin": "semantic"
+    },
+    {
+      "id": "brittle_fracture_class",
+      "label": "Brittle Fracture Mode",
+      "node_type": "DataClass",
+      "summary": "Brittle fracture category containing cleavage / transgranular fracture morphology under SEM.",
+      "source_file": "README.md",
+      "source_location": "Brittle",
+      "_origin": "semantic"
+    },
+    {
+      "id": "mixed_fracture_class",
+      "label": "Mixed Fracture Mode",
+      "node_type": "DataClass",
+      "summary": "Mixed fracture category displaying both ductile and brittle fracture mechanisms.",
+      "source_file": "README.md",
+      "source_location": "Mixed",
+      "_origin": "semantic"
+    },
+    {
+      "id": "data_pipeline_spec",
+      "label": "Shared Model Pipeline Spec",
+      "node_type": "Specification",
+      "summary": "Specification for shared dataset split, preprocessing, augmentation, training, and evaluation pipelines.",
+      "source_file": "docs/superpowers/specs/2026-11-21-model-pipeline-design.md",
+      "source_location": "Pipeline",
+      "_origin": "semantic"
+    }
+  ],
+  "edges": [
+    {
+      "source": "sem_fracture_dataset",
+      "target": "ductile_fracture_class",
+      "relation": "contains_class",
+      "confidence": "EXTRACTED",
+      "_origin": "semantic"
+    },
+    {
+      "source": "sem_fracture_dataset",
+      "target": "brittle_fracture_class",
+      "relation": "contains_class",
+      "confidence": "EXTRACTED",
+      "_origin": "semantic"
+    },
+    {
+      "source": "sem_fracture_dataset",
+      "target": "mixed_fracture_class",
+      "relation": "contains_class",
+      "confidence": "EXTRACTED",
+      "_origin": "semantic"
+    },
+    {
+      "source": "data_pipeline_spec",
+      "target": "sem_fracture_dataset",
+      "relation": "operates_on",
+      "confidence": "INFERRED",
+      "_origin": "semantic"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

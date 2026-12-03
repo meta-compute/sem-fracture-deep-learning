@@ -1,0 +1,268 @@
+{
+  "communities": {
+    "0": [
+      "argparse",
+      "augmentation",
+      "augmentation_augment_image",
+      "augmentation_augment_mixed_training_set",
+      "augmentation_main",
+      "augmentation_rationale_12",
+      "augmentation_rationale_23",
+      "collections",
+      "csv",
+      "pathlib",
+      "pil",
+      "random",
+      "sem_fracture_data",
+      "tempfile",
+      "tests_test_augmentation",
+      "tests_test_augmentation_mixedtrainingaugmentationtests",
+      "tests_test_augmentation_mixedtrainingaugmentationtests_test_balances_training_mixed_images_without_touching_original_split",
+      "tests_test_augmentation_mixedtrainingaugmentationtests_test_missing_source_leaves_no_partial_augmentation_output",
+      "tests_test_augmentation_mixedtrainingaugmentationtests_test_rejects_target_smaller_than_existing_mixed_training_count",
+      "tests_test_augmentation_mixedtrainingaugmentationtests_test_right_angle_rotation_preserves_non_square_image_extent",
+      "tests_test_data"
+    ],
+    "1": [
+      "sem_fracture_models",
+      "sem_fracture_models_classifier",
+      "sem_fracture_models_configure_trainable_parameters",
+      "sem_fracture_models_fine_tune_modules",
+      "sem_fracture_models_set_training_mode",
+      "tests_test_models",
+      "tests_test_models_fakedeit",
+      "tests_test_models_fakedeit_init",
+      "tests_test_models_fakeresnet",
+      "tests_test_models_fakeresnet_init",
+      "tests_test_models_faketinyvit",
+      "tests_test_models_faketinyvit_init",
+      "tests_test_models_modelconfigurationtests",
+      "tests_test_models_modelconfigurationtests_test_deit_finetuning_unfreezes_last_two_blocks_and_head",
+      "tests_test_models_modelconfigurationtests_test_registry_contains_supported_model_identifiers",
+      "tests_test_models_modelconfigurationtests_test_resnet_finetuning_unfreezes_last_block_and_classifier",
+      "tests_test_models_modelconfigurationtests_test_tinyvit_training_mode_reactivates_only_final_stage_attention",
+      "torch_nn"
+    ],
+    "2": [
+      "ast",
+      "contextlib",
+      "io",
+      "json",
+      "tests_test_prediction_notebook",
+      "tests_test_prediction_notebook_predictionnotebooktests",
+      "tests_test_prediction_notebook_predictionnotebooktests_test_modelling_notebook_sections_preserve_validation_and_gate_test",
+      "tests_test_prediction_notebook_predictionnotebooktests_test_modelling_notebook_sections_preserve_validation_and_gate_test_dataframe",
+      "tests_test_prediction_notebook_predictionnotebooktests_test_modelling_notebook_sections_preserve_validation_and_gate_test_fake_run_prediction",
+      "tests_test_training",
+      "unittest"
+    ],
+    "3": [
+      "sem_fracture_data_build_transforms",
+      "sem_fracture_data_load_split",
+      "sem_fracture_data_prepare_training_split",
+      "sem_fracture_ipynb_checkpoints_pipeline_checkpoint",
+      "sem_fracture_ipynb_checkpoints_pipeline_checkpoint_resolve_path",
+      "sem_fracture_ipynb_checkpoints_pipeline_checkpoint_run_experiment",
+      "sem_fracture_ipynb_checkpoints_pipeline_checkpoint_run_prediction",
+      "sem_fracture_ipynb_checkpoints_pipeline_checkpoint_split_datasets",
+      "sem_fracture_models_create_model",
+      "tests_test_data_shareddatatests_test_training_split_augmentation_is_reused_and_preserves_original"
+    ],
+    "4": [
+      "sem_fracture_training",
+      "sem_fracture_training_classification_metrics",
+      "sem_fracture_training_evaluate",
+      "sem_fracture_training_train_model",
+      "tests_test_training_sharedtrainingtests",
+      "tests_test_training_sharedtrainingtests_test_training_refuses_to_overwrite_an_existing_checkpoint",
+      "tests_test_training_sharedtrainingtests_test_training_reports_epoch_start_and_metrics",
+      "tests_test_training_sharedtrainingtests_test_training_reports_epoch_start_and_metrics_flush",
+      "tests_test_training_sharedtrainingtests_test_training_saves_best_macro_f1_checkpoint",
+      "time"
+    ],
+    "5": [
+      "sem_fracture_prediction",
+      "sem_fracture_prediction_evaluate_predictions",
+      "sem_fracture_prediction_predict",
+      "tests_test_prediction",
+      "tests_test_prediction_sharedpredictiontests",
+      "tests_test_prediction_sharedpredictiontests_test_checkpoint_loading_and_prediction_preserve_sample_order",
+      "tests_test_prediction_sharedpredictiontests_test_evaluation_reports_three_class_confusion_and_macro_metrics",
+      "torch",
+      "torch_utils_data"
+    ],
+    "6": [
+      "dataset",
+      "sem_fracture_data_semdataset",
+      "sem_fracture_data_semdataset_getitem",
+      "sem_fracture_data_semdataset_init",
+      "sem_fracture_data_semdataset_len",
+      "tests_test_data_shareddatatests",
+      "tests_test_data_shareddatatests_test_class_weights_use_training_rows_and_shared_class_order",
+      "tests_test_data_shareddatatests_test_dataset_loads_augmented_relative_path_with_shared_class_index"
+    ],
+    "7": [
+      "sem_fracture_data_compute_class_weights",
+      "sem_fracture_pipeline",
+      "sem_fracture_pipeline_resolve_path",
+      "sem_fracture_pipeline_run_experiment",
+      "sem_fracture_pipeline_run_prediction",
+      "sem_fracture_pipeline_split_datasets",
+      "sem_fracture_prediction_load_checkpoint"
+    ],
+    "8": [
+      "brittle_fracture_class",
+      "data_pipeline_spec",
+      "ductile_fracture_class",
+      "mixed_fracture_class",
+      "sem_fracture_dataset"
+    ],
+    "9": [
+      "sem_fracture_init",
+      "sem_fracture_init_rationale_1"
+    ]
+  },
+  "cohesion": {
+    "0": 0.21904761904761905,
+    "1": 0.1830065359477124,
+    "2": 0.21818181818181817,
+    "3": 0.4666666666666667,
+    "4": 0.28888888888888886,
+    "5": 0.3611111111111111,
+    "6": 0.2857142857142857,
+    "7": 0.5714285714285714,
+    "8": 0.4,
+    "9": 1.0
+  },
+  "gods": [
+    {
+      "id": "sem_fracture_data_semdataset",
+      "label": "SEMDataset",
+      "degree": 14
+    },
+    {
+      "id": "augmentation_augment_mixed_training_set",
+      "label": "augment_mixed_training_set()",
+      "degree": 13
+    },
+    {
+      "id": "sem_fracture_data_load_split",
+      "label": "load_split()",
+      "degree": 11
+    },
+    {
+      "id": "sem_fracture_training_train_model",
+      "label": "train_model()",
+      "degree": 11
+    },
+    {
+      "id": "sem_fracture_ipynb_checkpoints_pipeline_checkpoint_run_experiment",
+      "label": "run_experiment()",
+      "degree": 10
+    },
+    {
+      "id": "sem_fracture_models_configure_trainable_parameters",
+      "label": "configure_trainable_parameters()",
+      "degree": 10
+    },
+    {
+      "id": "sem_fracture_pipeline_run_experiment",
+      "label": "run_experiment()",
+      "degree": 10
+    },
+    {
+      "id": "sem_fracture_ipynb_checkpoints_pipeline_checkpoint_run_prediction",
+      "label": "run_prediction()",
+      "degree": 9
+    },
+    {
+      "id": "sem_fracture_data_prepare_training_split",
+      "label": "prepare_training_split()",
+      "degree": 9
+    },
+    {
+      "id": "sem_fracture_pipeline_run_prediction",
+      "label": "run_prediction()",
+      "degree": 9
+    }
+  ],
+  "surprises": [
+    {
+      "source": "prepare_training_split()",
+      "target": "augment_mixed_training_set()",
+      "source_files": [
+        "sem_fracture/data.py",
+        "augmentation.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "SharedDataTests",
+      "target": "SEMDataset",
+      "source_files": [
+        "tests/test_data.py",
+        "sem_fracture/data.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories"
+    },
+    {
+      "source": "Shared Model Pipeline Spec",
+      "target": "SEM Fracture Dataset",
+      "source_files": [
+        "docs/superpowers/specs/2026-11-21-model-pipeline-design.md",
+        "README.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "operates_on",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories"
+    },
+    {
+      "source": "_split_datasets()",
+      "target": "SEMDataset",
+      "source_files": [
+        "sem_fracture/.ipynb_checkpoints/pipeline-checkpoint.py",
+        "sem_fracture/data.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "run_experiment()",
+      "target": "compute_class_weights()",
+      "source_files": [
+        "sem_fracture/.ipynb_checkpoints/pipeline-checkpoint.py",
+        "sem_fracture/data.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `SEMDataset` connect `Community 6` to `Community 0`, `Community 3`, `Community 7`?",
+      "why": "High betweenness centrality (0.102) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `Ductile Fracture Mode`, `Brittle Fracture Mode`, `Mixed Fracture Mode` to the rest of the system?",
+      "why": "4 weakly-connected nodes found - possible missing edges."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `augment_mixed_training_set()` connect `Community 0` to `Community 3`?",
+      "why": "High betweenness centrality (0.096) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `train_model()` connect `Community 4` to `Community 1`, `Community 2`, `Community 3`, `Community 7`?",
+      "why": "High betweenness centrality (0.084) - this node is a cross-community bridge."
+    }
+  ]
+}

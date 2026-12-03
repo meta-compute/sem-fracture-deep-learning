@@ -1,0 +1,28 @@
+== TinyViT-21M with Focal Loss ==
+
+The focal‑loss variant of the TinyViT‑21M model was trained using the shared pipeline under `results/shared_pipeline/loss_mod/tinyvit_21m/`. Below are the key validation and test metrics extracted from the generated CSV files.
+
+=== Validation Metrics ===
+{| class="wikitable"
+! Metric !! Overall !! Brittle !! Ductile !! Mixed
+|-
+| Accuracy || 0.9857 || 1.0 || 0.9726 || 1.0
+|-
+| Macro F1 || 0.9603 || 1.0 || 0.9861 || 0.8947
+|}
+
+=== Test Metrics ===
+{| class="wikitable"
+! Metric !! Overall !! Brittle !! Ductile !! Mixed
+|-
+| Accuracy || 0.9677 || 0.9667 || 0.9792 || 0.8667
+|-
+| Macro F1 || 0.9028 || 0.9831 || 0.9826 || 0.7429
+|}
+
+=== Brief Comparison ===
+* The focal‑loss model achieves higher validation accuracy (98.6 %) compared to the baseline TinyViT‑21M (reported elsewhere at ~96 %).
+* Macro F1 improves from ~0.90 to ~0.96 on validation, indicating better balance across classes.
+* Test performance remains strong on the majority classes (Brittle, Ductile) while the Mixed class still shows lower recall, a pattern consistent with earlier runs.
+
+These results demonstrate that applying focal loss yields a noticeable gain in overall and per‑class performance for TinyViT‑21M on the SEM fracture dataset.
