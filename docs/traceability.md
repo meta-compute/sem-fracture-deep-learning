@@ -38,7 +38,7 @@ The manuscript defines the configurations. The [score ledger](../supplementary/r
 | Quantile | [Notebook](../notebooks/tinyvit_21m_quantile_pooling.ipynb) | [Audits and fitted head](../results/tinyvit_21m_quantile_pooling) |
 | §3.3 MIL variants | [Shared workflow](../notebooks/shared_pipeline.ipynb) | [aug and class_balanced](../results/shared_pipeline/tinyvit_21m_dual_attention) |
 | §3.5 exemplar | [Retrieval](../notebooks/tinyvit_21m_group_exemplar.ipynb) | [Support folds, fitted head and predictions](../results/tinyvit_21m_group_exemplar) |
-| §3.6 contrastive | Empty source notebook | [Protocol v2 comparison and histories](../results/tinyvit_21m_group_contrastive/protocol_v2). Epoch zero retained throughout. |
+| §3.6 contrastive | [Selected backbone and source history](checkpoints.md) | [Protocol v2 comparison and histories](../results/tinyvit_21m_group_contrastive/protocol_v2). Epoch zero retained throughout. |
 
 ## Figures and supplement
 

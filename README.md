@@ -91,6 +91,7 @@ Read the [run guide](experiments/README.md) before executing notebooks. It cover
 | [DINOv2](experiments/dino) | Separate implementation and tests |
 | [Results](results) | Run-specific predictions, metrics, figures and available checkpoints |
 | [Recomputed scores](supplementary/recomputed.csv) and [validation histories](supplementary/validation.csv) | Independent calculations and epoch data |
+| [Checkpoint inventory](docs/checkpoints.md) | LFS paths, eight earlier Git copies and contrastive histories |
 | [Audit](docs/audit.md) and [archive](archive) | Discrepancies, missing artifacts, provenance and earlier reports |
 | [Release notes](docs/release.md) | Proposed v1.0.0 and archiving checklist |
 
