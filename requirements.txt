@@ -9,3 +9,5 @@ matplotlib
 Pillow
 scikit-learn
 ipykernel
+scipy
+jupyterlab

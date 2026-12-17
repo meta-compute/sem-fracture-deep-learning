@@ -1,8 +1,8 @@
 {
     "model_key": "tinyvit_21m_dual_attention",
-    "checkpoint": "/kaggle/working/sem-fracture-deep-learning/results/shared_pipeline/tinyvit_21m_dual_attention/class_balanced/tinyvit_21m_dual_attention_head_only_best.pth",
+    "checkpoint": "results/shared_pipeline/tinyvit_21m_dual_attention/class_balanced/tinyvit_21m_dual_attention_head_only_best.pth",
     "split": "validation",
-    "split_file": "/kaggle/working/sem-fracture-deep-learning/dataset_split.csv",
+    "split_file": "dataset_split.csv",
     "metrics": {
         "confusion_matrix": [
             [

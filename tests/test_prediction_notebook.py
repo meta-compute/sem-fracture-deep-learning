@@ -9,7 +9,7 @@ from pathlib import Path
 class PredictionNotebookTests(unittest.TestCase):
     def test_modelling_notebook_sections_preserve_validation_and_gate_test(self):
         repository_root = Path(__file__).resolve().parents[1]
-        notebook_path = repository_root / "modelling.ipynb"
+        notebook_path = repository_root / "notebooks/modelling.ipynb"
         self.assertTrue(
             notebook_path.is_file(),
             "modelling.ipynb must be the canonical notebook",

@@ -1,0 +1,14 @@
+actual,filename,original,augmented,change
+Brittle,100Cr6_AR_33_19.png,Brittle,Mixed,New error
+Brittle,100Cr6_AR_33_4.png,Brittle,Mixed,New error
+Brittle,mX65_H2_12_1.png,Brittle,Ductile,New error
+Brittle,mX65_H2_12_2.png,Brittle,Ductile,New error
+Brittle,mX65_H2_13_13.png,Brittle,Ductile,New error
+Ductile,316L_AR_16_3.png,Mixed,Ductile,Corrected
+Ductile,316L_AR_17_2.png,Mixed,Ductile,Corrected
+Ductile,mX65_AR_02_17.png,Mixed,Ductile,Corrected
+Mixed,100Cr6_AR_33_1.png,Brittle,Mixed,Corrected
+Mixed,100Cr6_AR_62_4.png,Brittle,Mixed,Corrected
+Mixed,100Cr6_AR_62_5.png,Mixed,Brittle,New error
+Mixed,316L_H2_13_10.png,Ductile,Mixed,Corrected
+Mixed,X65_AIR_10_20.png,Ductile,Mixed,Corrected

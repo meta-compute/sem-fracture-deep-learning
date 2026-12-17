@@ -1,0 +1,4 @@
+Experiment,Selected Epoch,Selected Macro-F1,Selected Mixed F1,Best Trained Epoch,Best Trained Macro-F1,Best Trained Mixed F1
+A — Control,0,0.9810023310023309,0.95,1,0.9721009841677364,0.926829268292683
+B — Standard Contrastive,0,0.9810023310023309,0.95,5,0.9732106171419179,0.9302325581395349
+C — Group-Matched,0,0.9810023310023309,0.95,1,0.9810023310023309,0.95

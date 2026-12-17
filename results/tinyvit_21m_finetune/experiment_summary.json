@@ -42,7 +42,7 @@
     },
     "head_only": {
         "best_epoch": 6,
-        "checkpoint": "/Users/pooja/Documents/Academic Projects/Deep Learning Projects/Warmup Project/SEM Image Database/results/tinyvit_21m/checkpoints/tinyvit_21m_best.pth",
+        "checkpoint": "results/tinyvit_21m/checkpoints/tinyvit_21m_best.pth",
         "accuracy": 0.9821428571428571,
         "macro_f1": 0.9553510285698632,
         "classification_report": {
@@ -97,8 +97,8 @@
         ]
     },
     "finetuning": {
-        "initial_checkpoint": "/Users/pooja/Documents/Academic Projects/Deep Learning Projects/Warmup Project/SEM Image Database/results/tinyvit_21m/checkpoints/tinyvit_21m_best.pth",
-        "best_checkpoint": "/Users/pooja/Documents/Academic Projects/Deep Learning Projects/Warmup Project/SEM Image Database/results/tinyvit_21m_finetune/checkpoints/tinyvit_21m_finetuned_best.pth",
+        "initial_checkpoint": "results/tinyvit_21m/checkpoints/tinyvit_21m_best.pth",
+        "best_checkpoint": "results/tinyvit_21m_finetune/checkpoints/tinyvit_21m_finetuned_best.pth",
         "best_epoch": 3,
         "run_seed": 43,
         "epochs_completed": 7,

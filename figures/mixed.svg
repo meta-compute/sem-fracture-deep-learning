@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 366">
+<rect width="100%" height="100%" fill="white"/>
+<text x="260" y="32" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#17324a" text-anchor="middle">Whole image</text>
+<text x="92" y="128" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#17324a" text-anchor="end">Brittle</text>
+<text x="161" y="72" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17324a" text-anchor="middle">Brittle</text>
+<rect x="104" y="86" width="115" height="73" fill="rgb(15,79,100)"/>
+<text x="161" y="118" font-family="DejaVu Sans, sans-serif" font-size="21" fill="white" text-anchor="middle">115</text>
+<text x="161" y="142" font-family="DejaVu Sans, sans-serif" font-size="14" fill="white" text-anchor="middle">99.1%</text>
+<rect x="221" y="86" width="115" height="73" fill="rgb(238,245,247)"/>
+<text x="278" y="118" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#163047" text-anchor="middle">0</text>
+<text x="278" y="142" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#163047" text-anchor="middle">0.0%</text>
+<rect x="338" y="86" width="115" height="73" fill="rgb(236,244,246)"/>
+<text x="395" y="118" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#163047" text-anchor="middle">1</text>
+<text x="395" y="142" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#163047" text-anchor="middle">0.9%</text>
+<text x="92" y="203" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#17324a" text-anchor="end">Ductile</text>
+<text x="278" y="72" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17324a" text-anchor="middle">Ductile</text>
+<rect x="104" y="161" width="115" height="73" fill="rgb(238,245,247)"/>
+<text x="161" y="193" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#163047" text-anchor="middle">0</text>
+<text x="161" y="217" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#163047" text-anchor="middle">0.0%</text>
+<rect x="221" y="161" width="115" height="73" fill="rgb(19,83,103)"/>
+<text x="278" y="193" font-family="DejaVu Sans, sans-serif" font-size="21" fill="white" text-anchor="middle">139</text>
+<text x="278" y="217" font-family="DejaVu Sans, sans-serif" font-size="14" fill="white" text-anchor="middle">97.2%</text>
+<rect x="338" y="161" width="115" height="73" fill="rgb(232,240,243)"/>
+<text x="395" y="193" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#163047" text-anchor="middle">4</text>
+<text x="395" y="217" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#163047" text-anchor="middle">2.8%</text>
+<text x="92" y="278" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#17324a" text-anchor="end">Mixed</text>
+<text x="395" y="72" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17324a" text-anchor="middle">Mixed</text>
+<rect x="104" y="236" width="115" height="73" fill="rgb(204,220,225)"/>
+<text x="161" y="268" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#163047" text-anchor="middle">3</text>
+<text x="161" y="292" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#163047" text-anchor="middle">15.0%</text>
+<rect x="221" y="236" width="115" height="73" fill="rgb(204,220,225)"/>
+<text x="278" y="268" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#163047" text-anchor="middle">3</text>
+<text x="278" y="292" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#163047" text-anchor="middle">15.0%</text>
+<rect x="338" y="236" width="115" height="73" fill="rgb(80,128,143)"/>
+<text x="395" y="268" font-family="DejaVu Sans, sans-serif" font-size="21" fill="white" text-anchor="middle">14</text>
+<text x="395" y="292" font-family="DejaVu Sans, sans-serif" font-size="14" fill="white" text-anchor="middle">70.0%</text>
+<text x="270" y="344" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17324a" text-anchor="middle">Macro-F1  0.8921     Mixed F1  0.7179</text>
+<text x="740" y="32" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#17324a" text-anchor="middle">Mixed augmentation</text>
+<text x="572" y="128" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#17324a" text-anchor="end">Brittle</text>
+<text x="641" y="72" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17324a" text-anchor="middle">Brittle</text>
+<rect x="584" y="86" width="115" height="73" fill="rgb(25,87,107)"/>
+<text x="641" y="118" font-family="DejaVu Sans, sans-serif" font-size="21" fill="white" text-anchor="middle">110</text>
+<text x="641" y="142" font-family="DejaVu Sans, sans-serif" font-size="14" fill="white" text-anchor="middle">94.8%</text>
+<rect x="701" y="86" width="115" height="73" fill="rgb(232,241,243)"/>
+<text x="758" y="118" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#163047" text-anchor="middle">3</text>
+<text x="758" y="142" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#163047" text-anchor="middle">2.6%</text>
+<rect x="818" y="86" width="115" height="73" fill="rgb(232,241,243)"/>
+<text x="875" y="118" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#163047" text-anchor="middle">3</text>
+<text x="875" y="142" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#163047" text-anchor="middle">2.6%</text>
+<text x="572" y="203" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#17324a" text-anchor="end">Ductile</text>
+<text x="758" y="72" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17324a" text-anchor="middle">Ductile</text>
+<rect x="584" y="161" width="115" height="73" fill="rgb(238,245,247)"/>
+<text x="641" y="193" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#163047" text-anchor="middle">0</text>
+<text x="641" y="217" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#163047" text-anchor="middle">0.0%</text>
+<rect x="701" y="161" width="115" height="73" fill="rgb(15,79,100)"/>
+<text x="758" y="193" font-family="DejaVu Sans, sans-serif" font-size="21" fill="white" text-anchor="middle">142</text>
+<text x="758" y="217" font-family="DejaVu Sans, sans-serif" font-size="14" fill="white" text-anchor="middle">99.3%</text>
+<rect x="818" y="161" width="115" height="73" fill="rgb(236,244,246)"/>
+<text x="875" y="193" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#163047" text-anchor="middle">1</text>
+<text x="875" y="217" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#163047" text-anchor="middle">0.7%</text>
+<text x="572" y="278" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#17324a" text-anchor="end">Mixed</text>
+<text x="875" y="72" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17324a" text-anchor="middle">Mixed</text>
+<rect x="584" y="236" width="115" height="73" fill="rgb(216,228,232)"/>
+<text x="641" y="268" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#163047" text-anchor="middle">2</text>
+<text x="641" y="292" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#163047" text-anchor="middle">10.0%</text>
+<rect x="701" y="236" width="115" height="73" fill="rgb(227,237,240)"/>
+<text x="758" y="268" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#163047" text-anchor="middle">1</text>
+<text x="758" y="292" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#163047" text-anchor="middle">5.0%</text>
+<rect x="818" y="236" width="115" height="73" fill="rgb(47,103,121)"/>
+<text x="875" y="268" font-family="DejaVu Sans, sans-serif" font-size="21" fill="white" text-anchor="middle">17</text>
+<text x="875" y="292" font-family="DejaVu Sans, sans-serif" font-size="14" fill="white" text-anchor="middle">85.0%</text>
+<text x="750" y="344" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17324a" text-anchor="middle">Macro-F1  0.9256     Mixed F1  0.8293</text>
+</svg>

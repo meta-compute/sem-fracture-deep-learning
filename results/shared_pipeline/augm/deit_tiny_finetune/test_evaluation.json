@@ -1,8 +1,8 @@
 {
     "model_key": "deit_tiny",
-    "checkpoint": "/kaggle/working/sem-fracture-deep-learning/results/shared_pipeline/augm/deit_tiny_finetune/deit_tiny_finetune_best.pth",
+    "checkpoint": "results/shared_pipeline/augm/deit_tiny_finetune/deit_tiny_finetune_best.pth",
     "split": "test",
-    "split_file": "/kaggle/working/sem-fracture-deep-learning/dataset_split_augmented.csv",
+    "split_file": "dataset_split_augmented.csv",
     "metrics": {
         "confusion_matrix": [
             [

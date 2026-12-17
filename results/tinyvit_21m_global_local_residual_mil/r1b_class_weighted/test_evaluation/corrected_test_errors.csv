@@ -1,0 +1,3 @@
+filename,group,actual,original_prediction,r1b_prediction,original_mixed_probability,r1b_mixed_probability,delta_brittle,delta_ductile,delta_mixed,original_correct,r1b_correct,changed
+X65_AIR_10_27.png,X65_AIR_10,Brittle,Mixed,Brittle,0.74842554,0.087953225,1.8282728,0.25210768,-1.60164,False,True,True
+316L_H2_13_10.png,316L_H2_13,Mixed,Ductile,Mixed,0.41319478,0.8305464,-0.26302615,-0.89025927,1.0500314,False,True,True

@@ -1,0 +1,7 @@
+model,label,precision,recall,f1,support
+Quantile pooling,Brittle,1.0,1.0,1.0,117
+Quantile pooling,Ductile,0.9861111111111112,1.0,0.993006993006993,142
+Quantile pooling,Mixed,1.0,0.9047619047619048,0.95,21
+Group exemplar,Brittle,1.0,1.0,1.0,117
+Group exemplar,Ductile,0.9861111111111112,1.0,0.993006993006993,142
+Group exemplar,Mixed,1.0,0.9047619047619048,0.95,21

@@ -1,199 +1,104 @@
-# SEM Fracture Classification Using CNNs and Vision Transformers
+# Transfer learning and minority-class strategies for three-class SEM fracture morphology classification
 
-**Brittle, ductile and mixed fracture classification from scanning electron microscopy images**
+**Roshan Pasupathi, Vishnu Nandakumar, M. Sadhasivam, R. Jayaganthan**
 
-## Abstract
+A single fracture surface can contain both cleavage-like facets and ductile dimples. How well can an image classifier recognize that coexistence when only 102 training images carry the Mixed label? We compared five pretrained encoders, then examined how additional Mixed training views, loss weighting and regional predictions changed the errors on the same images.
 
-This study evaluates transfer learning for three-class classification of steel fracture surfaces in scanning electron microscopy (SEM) images. ResNet-18, DeiT-Tiny, TinyViT-11M and TinyViT-21M were trained using a common dataset split and preprocessing pipeline. Both frozen-backbone classification and selective fine-tuning were evaluated. The best model, fine-tuned **TinyViT-21M**, achieved **99.29% validation accuracy**, **0.9810 macro-F1** and **0.9500 F1 for the Mixed class** on 280 validation images. It outperformed the fine-tuned ResNet-18 baseline (97.86% accuracy; 0.9525 macro-F1) on the same split and exceeded the **99.10% accuracy** reported by the original study using a **ResNet-50 binary classifier**.
+| Brittle | Ductile | Mixed |
+| --- | --- | --- |
+| ![Brittle 100Cr6 in argon](data/Brittle/100Cr6_AR_05_11.png) | ![Ductile 100Cr6 in argon](data/Ductile/100Cr6_AR_03_11.png) | ![Mixed 100Cr6 in argon](data/Mixed/100Cr6_AR_19_13.png) |
 
-## 1. Dataset and prior work
+Representative 100Cr6 micrographs acquired after testing in argon. Images from Alessandro Campari, [SEM Image dataset](https://zenodo.org/records/15510590), CC BY 4.0. These examples illustrate the image labels. No region-level annotations were available.
 
-The images come from the **[SEM Image dataset](https://doi.org/10.5281/zenodo.15510590)** released by Campari and colleagues. The collection covers fracture surfaces of several steels examined after mechanical testing in hydrogen and reference atmospheres. The working dataset contains **1,961 labeled images**, grouped as follows:
+## Data and partition
 
-| Class | Train | Validation | Reserved test | Total |
-|:--|--:|--:|--:|--:|
-| Brittle | 589 | 117 | 116 | 822 |
-| Ductile | 711 | 142 | 143 | 996 |
-| Mixed | 102 | 21 | 20 | 143 |
-| **Total** | **1,402** | **280** | **279** | **1,961** |
+The steels comprise 100Cr6, AISI 304, AISI 316L, vintage X65 and modern X65 (mX65). The source study used slow-strain-rate tensile tests in hydrogen and reference environments. The models receive images alone. Steel and environment are retained for analysis.
 
-The dataset's `Labels.csv` also contained a non-image `desktop.ini` entry, which was excluded. Only **7.3%** of valid images belong to the Mixed class.
+| Partition | Brittle | Ductile | Mixed | Images | Groups |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Training | 589 | 711 | 102 | 1,402 | 147 |
+| Validation | 117 | 142 | 21 | 280 | 28 |
+| Test | 116 | 143 | 20 | 279 | 31 |
+| Total | 822 | 996 | 143 | 1,961 | 206 |
 
-### Original study
+The [fixed split](data/dataset_split.csv) keeps each filename prefix in a single partition. For example, the group for `100Cr6_AR_05_11.png` is `100Cr6_AR_05`. Physical specimen identities were unavailable for independent verification. See [data preparation](data/README.md) for the fold assignment and augmented manifest.
 
-Campari et al. ([*Computational Materials Science*, 2026](https://doi.org/10.1016/j.commatsci.2025.114366)) investigated automated identification of **brittle and ductile** fracture morphology. They compared pretrained CNNs, including ResNet-50, EfficientNet-B4, VGG-19 and DenseNet-121. Their best reported result was **99.10% accuracy with ResNet-50** on a curated **binary** classification dataset. The work also employed Grad-CAM and sliding-window analysis to investigate fracture morphology.
+## Experimental design
 
-The published binary dataset and evaluation protocol differ from those used here. In particular, the original binary classification excluded ambiguous transition images, whereas this study retains **Mixed** as an explicit third class. The original paper reports 2,222 curated binary images; the working three-class archive analyzed here contains 1,961 valid images.
+The baseline encoders receive three-channel, bilinearly resized 224 × 224 images with ImageNet normalization. Training uses independent horizontal and vertical flips. The first phase fits a linear classifier to frozen features. The second updates the classifier and the last residual block, last two DeiT blocks or final TinyViT stage. Checkpoint selection uses validation macro-F1.
 
-## 2. Hypothesis and methods
+![Validation macro-F1 for all five encoders, before and after selective tuning](figures/validation.svg)
 
-The hypothesis is that **pretrained vision-transformer and hybrid CNN–Transformer models can provide competitive or improved SEM fracture classification relative to CNN baselines, particularly when Mixed fracture morphology is explicitly represented**. TinyViT is a hybrid architecture; DeiT-Tiny represents the pure transformer baseline in these experiments.
+Targeted augmentation adds 609 views of Mixed training images and recalculates class weights. Effective-number weighting changes the loss on the original images. The regional experiments use nine overlapping crops and a global view. They compare two evidence branches, a residual adjustment to all logits and a quantile adjustment to the Mixed logit. DINOv2 uses a separate 518 × 518 input pipeline.
 
-All experiments used the same `dataset_split.csv` and preprocessing:
+## Results
 
-- **Split:** 1,402 training, 280 validation and 279 reserved test images. Groups were derived from filename prefixes and kept disjoint across the three partitions. These prefixes have **not** been verified as physical specimen identifiers.
-- **Input:** grayscale SEM images converted to three channels and resized to **224 × 224** pixels with bilinear interpolation; ImageNet mean/std normalization.
-- **Augmentation:** random horizontal and vertical flips (each probability 0.5), training only.
-- **Training:** ImageNet-1K pretrained backbones, batch size **16**, class-weighted cross-entropy and AdamW. Weights for Brittle, Ductile and Mixed were **0.7934**, **0.6573** and **4.5817**, respectively.
-- **Strategy:** train a new three-class classification head with the backbone frozen, then selectively fine-tune upper layers. Head-only learning rate: **1 × 10⁻³**; fine-tuned layers: **1 × 10⁻⁵**; head during fine-tuning: **1 × 10⁻⁴**; weight decay: **1 × 10⁻⁴**.
-- **Selection:** checkpoint with the highest **validation macro-F1**, which gives equal weight to the three classes. Training ran on Apple Silicon using PyTorch MPS.
+Macro-F1 gives each class equal weight. The validation and test columns below refer to 280 and 279 images respectively. The last two columns use test predictions.
 
-For selective fine-tuning, ResNet-18 used its last residual block plus classifier; DeiT-Tiny used its final two transformer blocks plus classifier; TinyViT-11M and TinyViT-21M used the final stage plus classifier. Frozen normalization statistics were retained. The TinyViT attention modules in the trainable final stage were kept in training mode during optimization to preserve gradient flow through relative-position biases. Gradient clipping at a maximum norm of 1.0 was used for TinyViT fine-tuning.
+| Configuration | Validation macro-F1 | Test macro-F1 | Mixed F1 | Mixed correct |
+| --- | ---: | ---: | ---: | ---: |
+| ResNet-50 | 0.9701 | 0.9007 | 0.7442 | 16/20 |
+| TinyViT-21M | 0.9810 | 0.8921 | 0.7179 | 14/20 |
+| TinyViT-21M with Mixed augmentation | 0.9630 | **0.9256** | **0.8293** | 17/20 |
+| TinyViT-21M with class-balanced loss | 0.9603 | 0.9028 | 0.7429 | 13/20 |
+| DINOv2 ViT-B/14 without augmentation | 0.9706 | 0.8812 | 0.6857 | 12/20 |
+| Dual-attention MIL | 0.9645 | 0.8811 | 0.6957 | 16/20 |
+| MIL with adjusted threshold | 0.9740 | 0.8891 | 0.7200 | 18/20 |
+| Global–local residual correction | 0.9907 | 0.8656 | 0.6500 | 13/20 |
+| Regional quantile correction | 0.9810 | 0.8996 | 0.7368 | 14/20 |
 
-## 3. Results
+![Test confusion matrices before and after Mixed augmentation](figures/mixed.svg)
 
-**Table 1. Best validation checkpoint for each trained configuration.** No test-set metrics are reported. FT = partial fine-tuning.
+Rows show true labels and columns show predictions. Percentages use each row total. Augmentation corrected seven predictions and introduced six errors, including three Brittle images newly assigned to Ductile. Overall accuracy moved from 268/279 to 269/279. [Table S3](supplementary/table_s3.csv) identifies the individual images.
 
-| Model | Parameters | Training | Accuracy | Macro-F1 | Mixed F1 |
-|:--|--:|:--|--:|--:|--:|
-| ResNet-18 | 11.18M | Head only | 97.14% | 0.9434 | 0.8696 |
-| ResNet-18 | 11.18M | FT | 97.86% | 0.9525 | 0.8837 |
-| DeiT-Tiny | 5.52M | Head only | 95.36% | 0.8873 | 0.7143 |
-| DeiT-Tiny | 5.52M | FT | 95.36% | 0.8954 | 0.7391 |
-| TinyViT-11M | 10.55M | Head only | 97.50% | 0.9396 | 0.8444 |
-| TinyViT-11M | 10.55M | FT | 98.93% | 0.9721 | 0.9268 |
-| TinyViT-21M | 20.62M | Head only | 98.21% | 0.9554 | 0.8837 |
-| **TinyViT-21M** | **20.62M** | **FT** | **99.29%** | **0.9810** | **0.9500** |
+![Test confusion matrices before and after regional quantile correction](figures/quantile.svg)
 
-### 3.1 TinyViT-21M
+Quantile correction reduced false Mixed predictions while recovering the same 14 Mixed images by count. Threshold-adjusted MIL recovered 18, with precision of 0.6000. Class-balanced loss yielded the most correct predictions overall (270/279).
 
-The best TinyViT-21M checkpoint was obtained at **epoch 3** of a restarted fine-tuning run (seed 43), initialized from the best head-only checkpoint (epoch 6). It correctly classified **278/280** validation images. In the head-only configuration, it classified **275/280** correctly.
+These comparisons describe one test partition used across multiple experiments. Mixed support ranges from zero in mX65 to nine in 304. The effects of resampling and reweighting are coupled. Resizing standardizes array dimensions while physical fields of view can vary. These data cannot establish transfer to other laboratories, grades or magnifications. Campari et al. evaluated a separate binary task with different inclusion criteria.
 
-**Table 2. Confusion matrix of fine-tuned TinyViT-21M.** Rows are true labels; columns are predictions.
+## Reproduction
 
-| Actual / predicted | Brittle | Ductile | Mixed |
-|:--|--:|--:|--:|
-| Brittle | **117** | 0 | 0 |
-| Ductile | 0 | **142** | 0 |
-| Mixed | 0 | 2 | **19** |
+To audit the saved predictions, use Python 3.10 or newer. No model downloads or training are required.
 
-| Class | Precision | Recall | F1 |
-|:--|--:|--:|--:|
-| Brittle | 1.0000 | 1.0000 | 1.0000 |
-| Ductile | 0.9861 | 1.0000 | 0.9930 |
-| Mixed | **1.0000** | **0.9048** | **0.9500** |
-
-Compared with the head-only model, fine-tuning corrected three Ductile images previously predicted as Mixed: `316L_AR_21_19.png`, `316L_AR_21_20.png` and `X65_AR_12_25.png`. The two remaining errors were **Mixed → Ductile**: `316L_AR_04_15.png` and `mX65_H2_26_29.png`. The two corrected `316L_AR_21` images belong to the same filename-derived group.
-
-![TinyViT-21M: head-only and fine-tuned confusion matrices and validation macro-F1](results/tinyvit_21m_finetune/plots/tinyvit_21m_finetuning_comparison.png)
-
-*Figure 1. Confusion matrices and validation macro-F1 from the TinyViT-21M notebook. The curve corresponds to the restarted fine-tuning run.*
-
-Fine-tuning was initialized from the best head-only checkpoint. Two training runs were conducted using random seeds 42 and 43. The best model was obtained with seed 43 at epoch 3, achieving a validation macro-F1 of **0.9810**.
-
-### 3.2 Held-out Test Results
-
-The fine-tuned TinyViT-21M achieved **96.06% accuracy (268/279)** and **0.8921 macro-F1** on the held-out test set, compared with 99.29% accuracy and 0.9810 macro-F1 on validation.
-
-| Class | Precision | Recall | F1 |
-|---|---:|---:|---:|
-| Brittle | 0.9746 | 0.9914 | 0.9829 |
-| Ductile | 0.9789 | 0.9720 | 0.9754 |
-| Mixed | 0.7368 | 0.7000 | 0.7179 |
-
-Of the 11 misclassified images, six were Mixed fractures classified as Brittle or Ductile, while five Brittle/Ductile images were classified as Mixed. Errors were concentrated in 100Cr6 and 316L samples, particularly under AR conditions.
-
-The results indicate strong classification performance for Brittle and Ductile fractures, while **generalization to Mixed fracture morphology remains the primary limitation**.
-
-### 3.3 Comparison with TinyViT-11M
-
-Fine-tuned TinyViT-11M achieved **98.93% accuracy**, **0.9721 macro-F1**, and **0.9268 Mixed F1**, using **10.55M parameters**. Fine-tuned TinyViT-21M achieved one additional correct validation prediction while nearly doubling parameter count. The difference is therefore small relative to the dataset size.
-
-![TinyViT-11M: head-only and fine-tuned classification comparison](results/tinyvit_11m_finetune/plots/tinyvit_finetuning_comparison.png)
-
-*Figure 2. TinyViT-11M confusion matrices, per-class F1 and fine-tuning performance from the corresponding notebook.*
-
-## 4. Discussion
-
-Fine-tuning improved classification performance across both TinyViT architectures. TinyViT-21M achieved the highest validation accuracy of **99.29%**, compared with 97.86% for ResNet-18 and 98.93% for TinyViT-11M.
-
-On the independent test set, TinyViT-21M achieved **96.06% accuracy and 0.8921 macro-F1**. Classification remained accurate for Brittle and Ductile fractures, with F1 scores of 0.9829 and 0.9754, respectively. However, performance on Mixed fractures decreased substantially, with an F1 score of 0.7179.
-
-Of the 11 test errors, six involved Mixed fractures classified as Brittle or Ductile. Errors were concentrated in 100Cr6 and 316L samples, indicating differences in classification performance across materials.
-
-These results demonstrate the effectiveness of transfer learning for SEM fracture classification while highlighting the difficulty of recognizing mixed fracture morphologies across different samples.
-
-## 5. Optional Mixed-class augmentation
-
-Run `python augmentation.py --data-dir .` to augment the Mixed training images
-until their count matches the largest training class. With the current split,
-this adds **609** generated images to the 102 Mixed training images. The
-augmentation uses right-angle rotations, flips and small brightness/contrast
-changes.
-
-The original images and `dataset_split.csv` are left untouched. Generated
-images are saved under `Mixed/augmented/`, and
-`dataset_split_augmented.csv` contains the original split plus the generated
-training rows. Only the Mixed training rows are augmented; validation and test
-rows are unchanged. The training notebooks use the shared
-`prepare_training_split` helper to create or validate this augmented manifest
-before loading their datasets.
-
-Use `--target-count N` to choose another training count and `--seed N` to
-control the random variants. The command refuses to overwrite an existing
-augmentation output or manifest.
-
-## 6. Shared training and prediction
-
-Install the Python dependencies with `pip install -r requirements.txt`. Choose
-a PyTorch and torchvision build that matches your platform; the supplied
-requirements intentionally do not pin platform-specific PyTorch wheels.
-
-Use [modelling.ipynb](./modelling.ipynb) for the combined Train, Validate, and
-Test workflow. It supports ResNet-18, DeiT-Tiny, TinyViT-11M, and TinyViT-21M,
-with head-only training or selective fine-tuning. Training writes checkpoints
-under `results/shared_pipeline/` and refuses to overwrite an existing
-checkpoint. The model-specific notebooks remain available for the original
-experiments; their saved outputs predate augmentation and should be refreshed
-by rerunning the notebook before interpreting results.
-
-Validation runs against the original `dataset_split.csv`. Final test evaluation
-is opt-in and also reads that original split; generated Mixed images are used
-for training only and must not be added to validation or test.
-
-## 7. Repository structure
-
-The notebooks are designed to run from the repository root (`SEM Image Database` in the local project) with the following existing structure:
-
-```text
-augmentation.py
-requirements.txt
-sem_fracture/
-    data.py
-    models.py
-    training.py
-    prediction.py
-    pipeline.py
-Brittle/                       # SEM image class folders
-Ductile/
-Mixed/
-Labels.csv
-Licence.txt
-dataset_split.csv
-modelling.ipynb
-train_resnet18.ipynb
-train_resnet18_finetune.ipynb
-deit_tiny.ipynb
-deit_tiny_finetune.ipynb
-tinyvit_11m.ipynb
-tinyvit_11m_finetune.ipynb
-tinyvit_21m.ipynb
-tinyvit_21m_finetune.ipynb
-tests/
-results/
-    resnet18_best.pth
-    resnet18_validation_analysis.png
-    resnet18_finetune/
-    deit_tiny/
-    deit_tiny_finetune/
-    tinyvit_11m/
-    tinyvit_11m_finetune/
-    tinyvit_21m/
-    tinyvit_21m_finetune/
-README.md
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone --branch publication-cleanup https://github.com/meta-compute/sem-fracture-deep-learning.git
+cd sem-fracture-deep-learning
+python tools/verify.py --images > audit.csv
+diff -u supplementary/recomputed.csv audit.csv
+python tools/figures.py
 ```
 
-## References
+For model work, install Git LFS and a compatible PyTorch and torchvision pair for the target hardware. Run from the checkout root.
 
-1. Campari, A., Konert, F., Razavi, N., Sobol, O., and Alvaro, A. **Hydrogen-assisted cracking: A deep learning approach for fractographic analysis.** *Computational Materials Science* **262** (2026), 114366. [doi:10.1016/j.commatsci.2025.114366](https://doi.org/10.1016/j.commatsci.2025.114366).
-2. Campari, A. **SEM Image dataset.** Zenodo (2025). [doi:10.5281/zenodo.15510590](https://doi.org/10.5281/zenodo.15510590).
+```bash
+git lfs install --local
+git lfs pull
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m jupyter lab
+```
+
+Read the [run guide](experiments/README.md) before executing notebooks. It covers prerequisites, device selection, separate working copies, seeds and the differences between training pipelines.
+
+## Code and data availability
+
+| Location | Contents |
+| --- | --- |
+| [Manuscript map](docs/traceability.md) | Every table, figure and supplementary item |
+| [Notebooks](notebooks) and [shared code](sem_fracture) | Baselines, minority-class training and regional experiments |
+| [DINOv2](experiments/dino) | Separate implementation and tests |
+| [Results](results) | Run-specific predictions, metrics, figures and available checkpoints |
+| [Recomputed scores](supplementary/recomputed.csv) and [validation histories](supplementary/validation.csv) | Independent calculations and epoch data |
+| [Audit](docs/audit.md) and [archive](archive) | Discrepancies, missing artifacts, provenance and earlier reports |
+| [Release notes](docs/release.md) | Proposed v1.0.0 and archiving checklist |
+
+## Citation and acknowledgements
+
+Cite the manuscript using the title and four authors above. For software, use [CITATION.cff](CITATION.cff) and record the exact commit. The software citation credits the two implementation contributors. No separate software licence has been added.
+
+We thank Alessandro Campari for making the SEM micrographs available. Cite the data and their experimental context separately.
+
+1. A. Campari (2025). [SEM Image dataset](https://zenodo.org/records/15510590). Zenodo. DOI 10.5281/zenodo.15510590.
+2. A. Campari, F. Konert, N. Razavi, O. Sobol and A. Alvaro (2026). [Hydrogen-assisted cracking: A deep learning approach for fractographic analysis](https://doi.org/10.1016/j.commatsci.2025.114366). Computational Materials Science 262, 114366.

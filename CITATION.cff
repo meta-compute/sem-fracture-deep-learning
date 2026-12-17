@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Cite this software with the commit used and cite Campari's SEM dataset separately."
+title: "Transfer learning and minority-class strategies for three-class SEM fracture morphology classification"
+authors:
+  - given-names: Roshan
+    family-names: Pasupathi
+  - given-names: Vishnu
+    family-names: Nandakumar
+repository-code: "https://github.com/meta-compute/sem-fracture-deep-learning"
+references:
+  - type: data
+    title: "SEM Image dataset"
+    authors:
+      - given-names: Alessandro
+        family-names: Campari
+    year: 2025
+    doi: "10.5281/zenodo.15510590"

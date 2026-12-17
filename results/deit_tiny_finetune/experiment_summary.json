@@ -36,7 +36,7 @@
         "batch_size": 16
     },
     "fine_tuning_configuration": {
-        "initial_checkpoint": "/Users/pooja/Documents/Academic Projects/Deep Learning Projects/Warmup Project/SEM Image Database/results/deit_tiny/checkpoints/deit_tiny_best.pth",
+        "initial_checkpoint": "results/deit_tiny/checkpoints/deit_tiny_best.pth",
         "transformer_learning_rate": 1e-05,
         "head_learning_rate": 0.0001,
         "weight_decay": 0.0001,
@@ -51,7 +51,7 @@
         "early_stopping_patience": 4,
         "epochs_completed": 10,
         "best_epoch": 7,
-        "best_checkpoint": "/Users/pooja/Documents/Academic Projects/Deep Learning Projects/Warmup Project/SEM Image Database/results/deit_tiny_finetune/checkpoints/deit_tiny_finetuned_best.pth"
+        "best_checkpoint": "results/deit_tiny_finetune/checkpoints/deit_tiny_finetuned_best.pth"
     },
     "head_only": {
         "best_epoch": 5,

@@ -1,6 +1,6 @@
 {
     "model": "tiny_vit_21m_224.in1k",
-    "checkpoint": "/Users/pooja/Documents/Academic Projects/Deep Learning Projects/Warmup Project/SEM Image Database/results/tinyvit_21m_finetune/checkpoints/tinyvit_21m_finetuned_best.pth",
+    "checkpoint": "results/tinyvit_21m_finetune/checkpoints/tinyvit_21m_finetuned_best.pth",
     "test_images": 279,
     "accuracy": 0.9605734767025089,
     "macro_f1": 0.8920977657819763,

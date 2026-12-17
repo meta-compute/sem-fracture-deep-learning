@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 347">
+<rect width="100%" height="100%" fill="white"/>
+<text x="22" y="32" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#17324a" text-anchor="start">Validation macro-F1</text>
+<text x="934" y="32" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17324a" text-anchor="end">Head only  →  selective fine-tuning</text>
+<text x="22" y="91" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17324a" text-anchor="start">ResNet-18</text>
+<path d="M565 85 H609" stroke="#82a9ab" stroke-width="4"/>
+<circle cx="565" cy="85" r="6" fill="white" stroke="#275778" stroke-width="3"/>
+<circle cx="609" cy="85" r="7" fill="#006d65"/>
+<text x="930" y="91" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17324a" text-anchor="end">0.9434  →  0.9525</text>
+<text x="22" y="139" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17324a" text-anchor="start">ResNet-50</text>
+<path d="M615 133 H696" stroke="#82a9ab" stroke-width="4"/>
+<circle cx="615" cy="133" r="6" fill="white" stroke="#275778" stroke-width="3"/>
+<circle cx="696" cy="133" r="7" fill="#006d65"/>
+<text x="930" y="139" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17324a" text-anchor="end">0.9537  →  0.9701</text>
+<text x="22" y="187" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17324a" text-anchor="start">DeiT-Tiny</text>
+<path d="M290 181 H329" stroke="#82a9ab" stroke-width="4"/>
+<circle cx="290" cy="181" r="6" fill="white" stroke="#275778" stroke-width="3"/>
+<circle cx="329" cy="181" r="7" fill="#006d65"/>
+<text x="930" y="187" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17324a" text-anchor="end">0.8873  →  0.8954</text>
+<text x="22" y="235" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17324a" text-anchor="start">TinyViT-11M</text>
+<path d="M546 229 H705" stroke="#82a9ab" stroke-width="4"/>
+<circle cx="546" cy="229" r="6" fill="white" stroke="#275778" stroke-width="3"/>
+<circle cx="705" cy="229" r="7" fill="#006d65"/>
+<text x="930" y="235" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17324a" text-anchor="end">0.9396  →  0.9721</text>
+<text x="22" y="283" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17324a" text-anchor="start">TinyViT-21M</text>
+<path d="M623 277 H749" stroke="#82a9ab" stroke-width="4"/>
+<circle cx="623" cy="277" r="6" fill="white" stroke="#275778" stroke-width="3"/>
+<circle cx="749" cy="277" r="7" fill="#006d65"/>
+<text x="930" y="283" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17324a" text-anchor="end">0.9554  →  0.9810</text>
+<text x="205" y="325" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#17324a" text-anchor="middle">0.87</text>
+<text x="303" y="325" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#17324a" text-anchor="middle">0.89</text>
+<text x="401" y="325" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#17324a" text-anchor="middle">0.91</text>
+<text x="499" y="325" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#17324a" text-anchor="middle">0.93</text>
+<text x="597" y="325" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#17324a" text-anchor="middle">0.95</text>
+<text x="695" y="325" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#17324a" text-anchor="middle">0.97</text>
+<text x="793" y="325" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#17324a" text-anchor="middle">0.99</text>
+</svg>

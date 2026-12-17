@@ -43,7 +43,7 @@
     },
     "head_only": {
         "best_epoch": 9,
-        "checkpoint": "/Users/pooja/Documents/Academic Projects/Deep Learning Projects/Warmup Project/SEM Image Database/results/tinyvit_11m/checkpoints/tinyvit_11m_best.pth",
+        "checkpoint": "results/tinyvit_11m/checkpoints/tinyvit_11m_best.pth",
         "accuracy": 0.975,
         "macro_f1": 0.9396253344020672,
         "classification_report": {
@@ -98,7 +98,7 @@
         ]
     },
     "finetuning_configuration": {
-        "initial_checkpoint": "/Users/pooja/Documents/Academic Projects/Deep Learning Projects/Warmup Project/SEM Image Database/results/tinyvit_11m/checkpoints/tinyvit_11m_best.pth",
+        "initial_checkpoint": "results/tinyvit_11m/checkpoints/tinyvit_11m_best.pth",
         "trainable_components": [
             "stages.3",
             "head.fc"
@@ -118,7 +118,7 @@
         "early_stopping_patience": 4,
         "epochs_completed": 10,
         "best_epoch": 9,
-        "best_checkpoint": "/Users/pooja/Documents/Academic Projects/Deep Learning Projects/Warmup Project/SEM Image Database/results/tinyvit_11m_finetune/checkpoints/tinyvit_11m_finetuned_best.pth",
+        "best_checkpoint": "results/tinyvit_11m_finetune/checkpoints/tinyvit_11m_finetuned_best.pth",
         "random_seed": 42
     },
     "fine_tuned": {

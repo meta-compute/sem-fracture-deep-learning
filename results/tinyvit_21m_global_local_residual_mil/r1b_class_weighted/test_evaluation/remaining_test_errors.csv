@@ -1,0 +1,15 @@
+filename,group,actual,original_prediction,r1b_prediction,original_mixed_probability,r1b_mixed_probability,delta_brittle,delta_ductile,delta_mixed,original_correct,r1b_correct,changed
+304_H2_05_27.png,304_H2_05,Ductile,Ductile,Mixed,0.20193173,0.9038894,-0.6128388,-1.690701,1.9247711,True,False,True
+304_H2_05_30.png,304_H2_05,Ductile,Ductile,Mixed,0.16195181,0.89925796,-0.5149352,-1.8251426,2.0076458,True,False,True
+316L_AR_16_3.png,316L_AR_16,Ductile,Mixed,Mixed,0.786689,0.9925426,-0.5640617,-1.7056597,1.8803241,False,False,False
+316L_AR_16_4.png,316L_AR_16,Ductile,Mixed,Mixed,0.9988991,0.999979,-0.67615044,-2.0935428,2.2976563,False,False,False
+316L_AR_17_2.png,316L_AR_17,Ductile,Mixed,Mixed,0.75126576,0.9641199,-0.21944222,-1.0354019,1.150259,False,False,False
+mX65_AR_02_17.png,mX65_AR_02,Ductile,Mixed,Mixed,0.6277741,0.9428436,-0.40524885,-1.0602759,1.2202231,False,False,False
+mX65_AR_02_9.png,mX65_AR_02,Ductile,Ductile,Mixed,0.01871963,0.56783205,-0.45101064,-2.0522952,2.1800053,True,False,True
+100Cr6_AR_33_1.png,100Cr6_AR_33,Mixed,Brittle,Brittle,0.21100219,0.24826877,0.42514607,-1.1175638,0.6361177,False,False,False
+100Cr6_AR_33_28.png,100Cr6_AR_33,Mixed,Mixed,Brittle,0.8032006,0.47073752,1.0582972,-0.4479478,-0.46634945,True,False,True
+100Cr6_AR_44_22.png,100Cr6_AR_44,Mixed,Brittle,Brittle,0.05220899,0.032343913,0.7614494,-0.9482439,0.261868,False,False,False
+100Cr6_AR_62_4.png,100Cr6_AR_62,Mixed,Brittle,Brittle,0.39474806,0.16848458,0.61856246,0.06013895,-0.55118954,False,False,False
+100Cr6_AR_62_5.png,100Cr6_AR_62,Mixed,Mixed,Brittle,0.52289426,0.43686074,0.46822643,-0.5061358,0.09488788,True,False,True
+X65_AIR_10_20.png,X65_AIR_10,Mixed,Ductile,Ductile,0.07920839,0.15138297,0.020298328,-0.322442,0.40691808,False,False,False
+X65_H2_28_18.png,X65_H2_28,Mixed,Ductile,Ductile,0.0116647445,0.08824615,0.645987,-1.3083056,0.79633665,False,False,False
